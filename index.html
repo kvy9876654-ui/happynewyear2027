@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at center, #44205f, #140b2b 75%);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ffdb8c, transparent),
+    radial-gradient(2px 2px at 40% 80%, #ffb9e9, transparent),
+    radial-gradient(2px 2px at 85% 70%, white, transparent);
+  background-size: 180px 180px;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.intro h1 {
+  font-size: clamp(25px, 5vw, 42px);
+  color: #ffe6a6;
+  text-shadow: 0 0 20px #ffba50;
+  margin-bottom: 15px;
+}
+
+.intro p {
+  color: #f8d7f0;
+  margin-bottom: 45px;
+  font-size: 16px;
+}
+
+.gift {
+  width: 150px;
+  height: 125px;
+  position: relative;
+  margin: 25px auto 40px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 150px;
+  height: 95px;
+  background: linear-gradient(135deg,#ff315e,#b50046);
+  border: 2px solid #ffd77b;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px #ff347b66;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  left: 62px;
+  width: 22px;
+  height: 100%;
+  background: linear-gradient(90deg,#ffe9a3,#e8a52f);
+}
+
+.lid {
+  position: absolute;
+  top: 15px;
+  left: -9px;
+  width: 168px;
+  height: 30px;
+  background: linear-gradient(90deg,#ff4972,#e5004d);
+  border: 2px solid #ffe09b;
+  border-radius: 7px;
+  z-index: 2;
+  transition: 1s ease;
+}
+
+.lid::after {
+  content: "";
+  position: absolute;
+  left: 68px;
+  width: 24px;
+  height: 100%;
+  background: #ffd76d;
+}
+
+.bow {
+  position: absolute;
+  top: -22px;
+  left: 56px;
+  width: 40px;
+  height: 25px;
+  border: 7px solid #ffd76d;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.opened .lid {
+  transform: translateY(-100px) rotate(-20deg);
+  opacity: 0;
+}
+
+button {
+  padding: 14px 30px;
+  border: 1px solid #ffe5a0;
+  border-radius: 40px;
+  background: linear-gradient(135deg,#ff4e85,#c42685);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff60a8;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 35px #ffb6d7;
+}
+
+#messageScreen {
+  display: none;
+}
+
+.card {
+  max-width: 650px;
+  width: 100%;
+  padding: 35px 25px;
+  border: 2px solid #f8d78e;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#fff3f6,#ffe6ed);
+  color: #7a2455;
+  box-shadow: 0 0 45px #ffb0da99,
+              0 0 100px #ffcf6c44;
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.card h1 {
+  font-size: clamp(30px,6vw,48px);
+  color: #d52c72;
+  text-shadow: 0 2px 10px #ffb1c8;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #a65b7b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+#letter {
+  font-size: 17px;
+  line-height: 2;
+  text-align: left;
+  white-space: pre-wrap;
+  min-height: 190px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #d52c72;
+  font-weight: bold;
+}
+
+#more {
+  margin-top: 25px;
+  display: none;
+}
+
+.sound {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: #ffffff22;
+  border: 1px solid #ffe2a5;
+  font-size: 20px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 8;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 20px;
+  color: #ffd6e8;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="stars"></div>
+
+<button class="sound" id="soundBtn" onclick="toggleSound()">🔇</button>
+
+<section class="screen intro" id="intro">
+
+  <h1>✨ A Little Surprise For You ✨</h1>
+
+  <p>Có một món quà nhỏ dành riêng cho chị...</p>
+
+  <div class="gift" id="gift">
+    <div class="lid"><div class="bow"></div></div>
+    <div class="box"></div>
+  </div>
+
+  <button onclick="openGift()">MỞ QUÀ NGAY 🎁</button>
+
+  <div class="footer">Made with love & a little magic 💗</div>
+
+</section>
+
+<section class="screen" id="messageScreen">
+
+  <div class="card">
+
+    <h1>HAPPY NEW YEAR 🎆</h1>
+
+    <div class="subtitle">
+      WISHING YOU A WONDERFUL YEAR AHEAD
+    </div>
+
+    <div id="letter"></div>
+
+    <div class="signature" id="signature"></div>
+
+    <button id="more" onclick="finalSurprise()">
+      NHẬN THÊM MAY MẮN 🍀
+    </button>
+
+  </div>
+
+  <div class="footer">
+    May your new year sparkle beautifully ✨
+  </div>
+
+</section>
+
+<script>
+
+// ===== LỜI CHÚC =====
+
+const wish = `Mới đó mà đã 1 năm ròiii, nhanh ghê lun áaa! 🥹💗
+
+Năm mới ròi nên em mong mọi lo toan hay phiền muộn của chị tan biến hết nhaa 🌷✨
+
+Chúc chị năm mới có thật nhìu sức khỏe, hạnh phúc, thiệt rực rỡ nhóoo! 🎀💐
+
+Mong rằng năm nay sẽ mang đến cho chị thật nhiều niềm vui, những điều tuyệt vời và những khoảnh khắc đáng nhớ nhất! 🫶🏻🌟`;
+
+let soundOn = false;
+let audioContext;
+
+// ===== ÂM THANH TẠO BẰNG WEB AUDIO =====
+
+function playTone(freq, duration, volume = 0.08) {
+  if (!soundOn || !audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = freq;
+
+  gain.gain.setValueAtTime(volume, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  document.getElementById("soundBtn").textContent =
+    soundOn ? "🔊" : "🔇";
+
+  if (soundOn) {
+    audioContext = audioContext ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    audioContext.resume();
+    playTone(523, .3);
+    playTone(659, .3);
+  }
+}
+
+// ===== MỞ HỘP QUÀ =====
+
+function openGift() {
+
+  document.getElementById("gift").classList.add("opened");
+
+  if (!soundOn) {
+    soundOn = true;
+    audioContext = new (window.AudioContext ||
+      window.webkitAudioContext)();
+
+    document.getElementById("soundBtn").textContent = "🔊";
+  }
+
+  playTone(523, .4);
+  playTone(784, .5);
+
+  createConfetti(100);
+  launchFireworks();
+
+  setTimeout(() => {
+
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("messageScreen").style.display = "flex";
+
+    typeWriter();
+
+  }, 1200);
+}
+
+// ===== HIỆU ỨNG CHỮ =====
+
+let index = 0;
+
+function typeWriter() {
+
+  const letter = document.getElementById("letter");
+
+  if (index < wish.length) {
+
+    letter.textContent += wish.charAt(index);
+
+    if (wish.charAt(index) !== " " &&
+        wish.charAt(index) !== "\n") {
+      playTone(520 + Math.random() * 250, .05, .012);
+    }
+
+    index++;
+
+    setTimeout(typeWriter, 48);
+
+  } else {
+
+    document.getElementById("signature").textContent =
+      "Chúc chị một năm thật tuyệt vời nhé! 💖";
+
+    document.getElementById("more").style.display = "inline-block";
+
+    launchFireworks();
+  }
+}
+
+// ===== CONFETTI =====
+
+function createConfetti(amount) {
+
+  const colors = [
+    "#ff4c88",
+    "#ffd166",
+    "#b68cff",
+    "#ffffff",
+    "#ff91d2",
+    "#69e7ff"
+  ];
+
+  for (let i = 0; i < amount; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.textContent = Math.random() > .5 ? "✦" : "♥";
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.color =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.fontSize = 10 + Math.random() * 18 + "px";
+    piece.style.animationDuration = 3 + Math.random() * 5 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 8500);
+  }
+}
+
+// ===== PHÁO HOA =====
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function launchFireworks() {
+
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * .55 + 30;
+
+  const color = [
+    "#ffcf70",
+    "#ff5d9e",
+    "#a77cff",
+    "#7eeaff",
+    "#ffffff"
+  ][Math.floor(Math.random() * 5)];
+
+  for (let i = 0; i < 65; i++) {
+
+    const angle = Math.PI * 2 * i / 65;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color
+    });
+  }
+
+  playTone(180 + Math.random() * 100, .3, .025);
+}
+
+function animate() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .025;
+    p.alpha -= .012;
+
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.alpha <= 0) {
+      particles.splice(i, 1);
+    }
+  });
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// ===== PHÁO HOA TỰ ĐỘNG =====
+
+let fireworksTimer;
+
+function startFireworks() {
+
+  fireworksTimer = setInterval(() => {
+
+    if (document.visibilityState === "visible") {
+      launchFireworks();
+    }
+
+  }, 1800);
+}
+
+startFireworks();
+
+// ===== MÓN QUÀ CUỐI =====
+
+function finalSurprise() {
+
+  createConfetti(180);
+
+  for (let i = 0; i < 7; i++) {
+    setTimeout(launchFireworks, i * 350);
+  }
+
+  playTone(880, .5);
+
+  document.getElementById("signature").innerHTML =
+    "🎉 Chúc chị một năm mới thật tuyệt vời nhé! 💖<br><br>" +
+    "✨ Luôn vui vẻ, hạnh phúc và rực rỡ! 🌷";
+}
+
+</script>
+
+</body>
+</html>
